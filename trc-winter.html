@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冬休み9回チャレンジ | TEACHERS RUNNING CLUB</title>
+<meta name="description" content="TRC冬休み9回チャレンジ。12月26日〜1月6日、令和9年にちなんで9回動こう!1mでもOK、走っても歩いても。">
+<style>
+  :root {
+    --sky: #57C2FC;
+    --sky-light: #A8E0FF;
+    --sky-pale: #EAF7FF;
+    --orange: #F0A02E;
+    --orange-dark: #D88A1A;
+    --ink: #1A1A1A;
+    --white: #FFFFFF;
+    --discord: #5865F2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+    color: var(--ink); background: var(--white); line-height: 1.8;
+  }
+  a { color: inherit; }
+
+  header { position: sticky; top: 0; z-index: 100; background: var(--sky); border-bottom: 4px solid var(--ink); }
+  .header-inner { max-width: 1080px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand-name { font-weight: 900; font-size: 1.05rem; letter-spacing: .05em; }
+  .brand-name small { display: block; font-size: .65rem; font-weight: 700; letter-spacing: .2em; }
+  nav ul { display: flex; gap: 6px; list-style: none; flex-wrap: wrap; }
+  nav a { text-decoration: none; font-weight: 700; font-size: .85rem; padding: 8px 14px; border-radius: 999px; transition: background .2s; }
+  nav a:hover { background: rgba(255,255,255,.5); }
+
+  .hero { background: var(--sky); text-align: center; padding: 56px 20px 0; overflow: hidden; position: relative; }
+  .hero .badge { display: inline-block; background: var(--ink); color: var(--white); font-weight: 900; letter-spacing: .2em; font-size: .8rem; padding: 6px 20px; border-radius: 999px; }
+  .hero h1 { font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 900; letter-spacing: .04em; margin-top: 16px; }
+  .hero .big9 { display: inline-block; font-size: 1.4em; color: var(--white); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; line-height: 1; }
+  .hero p.sub { font-weight: 700; margin-top: 6px; }
+  .hero p.period { font-size: clamp(1rem, 3vw, 1.3rem); font-weight: 900; margin-top: 14px; }
+  .hero p.period span { background: var(--white); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 22px; display: inline-block; }
+  .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 900; padding: 14px 32px; border-radius: 999px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; font-size: 1rem; background: var(--white); cursor: pointer; font-family: inherit; color: var(--ink); }
+  .btn:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn-orange { background: var(--orange); }
+  .btn-discord { background: var(--discord); color: var(--white); }
+  .hero-wave { display: block; width: 100%; margin-top: 40px; }
+  .snow { position: absolute; font-size: 1.6rem; opacity: .7; pointer-events: none; }
+  @media (max-width: 600px) { .snow { display: none; } }
+
+  section { padding: 64px 20px; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section-title { text-align: center; margin-bottom: 40px; }
+  .section-title .en { display: inline-block; font-size: .8rem; font-weight: 900; letter-spacing: .25em; color: var(--white); background: var(--ink); padding: 4px 16px; border-radius: 999px; }
+  .section-title h2 { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 900; margin-top: 12px; }
+  .bg-pale { background: var(--sky-pale); }
+
+  /* ルール */
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .rule { background: var(--white); border: 3px solid var(--ink); border-radius: 20px; padding: 28px 24px; box-shadow: 6px 6px 0 var(--orange); text-align: center; }
+  .rule .icon { font-size: 2.4rem; line-height: 1.2; }
+  .rule h3 { font-size: 1.15rem; font-weight: 900; margin: 8px 0; }
+  .rule p { font-size: .92rem; }
+
+  /* 参加方法 */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; counter-reset: step; }
+  .step { position: relative; background: var(--white); border: 3px solid var(--ink); border-radius: 20px; padding: 40px 24px 28px; box-shadow: 6px 6px 0 var(--orange); }
+  .step::before { counter-increment: step; content: counter(step); position: absolute; top: -18px; left: 20px; width: 40px; height: 40px; border-radius: 50%; background: var(--orange); border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.2rem; }
+  .step h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 8px; }
+  .step p { font-size: .92rem; }
+
+  /* 投稿例とハッシュタグ */
+  .post-box { max-width: 640px; margin: 40px auto 0; background: var(--white); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 8px 8px 0 var(--sky-light); overflow: hidden; }
+  .post-head { background: var(--sky); border-bottom: 3px solid var(--ink); padding: 12px 20px; font-weight: 900; }
+  .post-body { padding: 20px 24px; }
+  .post-example { background: var(--sky-pale); border-radius: 14px; padding: 14px 18px; font-weight: 700; white-space: pre-line; }
+  .tag-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .tag { font-size: clamp(1.1rem, 4vw, 1.4rem); font-weight: 900; color: var(--orange-dark); word-break: break-all; }
+  .btn-small { padding: 8px 20px; font-size: .9rem; box-shadow: 3px 3px 0 var(--ink); }
+  .note { text-align: center; margin-top: 14px; font-size: .85rem; color: #555; }
+
+  /* みんなの記録 */
+  .stats { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .stat { background: var(--sky-pale); border: 3px solid var(--ink); border-radius: 16px; padding: 10px 26px; text-align: center; font-size: .85rem; font-weight: 700; }
+  .stat b { display: block; font-size: 1.7rem; font-weight: 900; line-height: 1.3; }
+  .record-list { max-width: 720px; margin: 0 auto; background: var(--white); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 8px 8px 0 var(--sky-light); overflow: hidden; }
+  .record { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 14px; padding: 12px 20px; }
+  .record + .record { border-top: 2px solid var(--sky-light); }
+  .record .r-name { font-weight: 900; overflow-wrap: anywhere; }
+  .record .r-dots { display: flex; gap: 4px; }
+  .record .r-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); }
+  .record .r-dots i.on { background: var(--orange); }
+  .record .r-count { font-weight: 900; min-width: 5em; text-align: right; }
+  .record-msg { padding: 24px 20px; text-align: center; font-weight: 700; }
+  @media (max-width: 520px) { .record { grid-template-columns: minmax(0, 1fr) auto; } .record .r-dots { grid-column: 1 / -1; grid-row: 2; } }
+
+  /* Discord */
+  .discord-box { max-width: 720px; margin: 0 auto; text-align: center; background: var(--white); border: 3px solid var(--ink); border-radius: 24px; padding: 32px 24px; box-shadow: 8px 8px 0 var(--sky-light); }
+  .discord-box p { margin-bottom: 20px; }
+
+  footer { background: var(--ink); color: var(--white); text-align: center; padding: 32px 20px; font-size: .82rem; }
+  footer a { color: var(--sky-light); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">TRC<small>TEACHERS RUNNING CLUB</small></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="#rules">ルール</a></li>
+        <li><a href="#howto">参加方法</a></li>
+        <li><a href="#records">みんなの記録</a></li>
+        <li><a href="#discord">みんなと話す</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="snow" style="top:30px; left:8%;" aria-hidden="true">❄️</span>
+    <span class="snow" style="top:120px; right:10%;" aria-hidden="true">❄️</span>
+    <span class="badge">WINTER EVENT</span>
+    <h1>冬休み<span class="big9">9</span>回チャレンジ</h1>
+    <p class="sub">令和9年にちなんで、冬休みに9回動こう!</p>
+    <p class="period"><span>12月26日(土) 〜 1月6日(水)</span></p>
+    <div class="hero-cta">
+      <a class="btn btn-orange" href="https://x.com/i/communities/1497320839641198592" target="_blank" rel="noopener">Xコミュニティで報告する</a>
+      <a class="btn" href="#rules">ルールを見る</a>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 40 C240 80 480 0 720 40 C960 80 1200 0 1440 40 L1440 80 L0 80 Z" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <!-- ===== ルール ===== -->
+  <section id="rules">
+    <div class="container">
+      <div class="section-title">
+        <span class="en">RULES</span>
+        <h2>ルールはこれだけ</h2>
+      </div>
+      <div class="rules">
+        <div class="rule">
+          <div class="icon">9️⃣</div>
+          <h3>期間中に9回動く</h3>
+          <p>12/26〜1/6の12日間で9回。4日のうち3日くらいのペースです。</p>
+        </div>
+        <div class="rule">
+          <div class="icon">👣</div>
+          <h3>1mでもOK</h3>
+          <p>距離も時間も自由。外に出て1mでも進んだら、それで1回です。</p>
+        </div>
+        <div class="rule">
+          <div class="icon">🏃🚶</div>
+          <h3>走っても歩いても</h3>
+          <p>ラン、ジョグ、ウォーキング、散歩。動き方はなんでも大歓迎です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 参加方法 ===== -->
+  <section id="howto" class="bg-pale">
+    <div class="container">
+      <div class="section-title">
+        <span class="en">HOW TO JOIN</span>
+        <h2>参加方法</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>動く</h3>
+          <p>好きな時間に、好きな場所で。帰省先の散歩も、初詣までの道も1回です。</p>
+        </div>
+        <div class="step">
+          <h3>Xコミュニティに投稿</h3>
+          <p>「◯回目/9」とひとことに、ハッシュタグをつけて<a href="https://x.com/i/communities/1497320839641198592" target="_blank" rel="noopener"><b>Xコミュニティ</b></a>に投稿します。</p>
+        </div>
+        <div class="step">
+          <h3>9回目で達成!</h3>
+          <p>9回目の投稿で達成です。仲間の投稿にもリアクションで応援しましょう。</p>
+        </div>
+      </div>
+
+      <div class="post-box">
+        <div class="post-head">📝 投稿の例</div>
+        <div class="post-body">
+          <div class="post-example">3回目/9 ✅
+帰省先で朝の散歩20分。空気が冷たくて気持ちいい!
+#TRC9回チャレンジ</div>
+          <div class="tag-row">
+            <span class="tag" id="tag">#TRC9回チャレンジ</span>
+            <button class="btn btn-small" id="copy-btn" type="button">コピー</button>
+          </div>
+          <p class="note">※ 「9」は半角です。コピーして使うと確実です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== みんなの記録 ===== -->
+  <section id="records">
+    <div class="container">
+      <div class="section-title">
+        <span class="en">RECORDS</span>
+        <h2>みんなの記録</h2>
+      </div>
+      <div class="stats">
+        <div class="stat">参加<b id="st-people">--</b></div>
+        <div class="stat">合計<b id="st-total">--</b></div>
+        <div class="stat">達成<b id="st-done">--</b></div>
+      </div>
+      <div class="record-list" id="record-list"><div class="record-msg">読み込み中...</div></div>
+      <p class="note">※ Xコミュニティの投稿をもとに、手作業で追加しています。反映まで少し時間がかかります。</p>
+    </div>
+  </section>
+
+  <!-- ===== Discord ===== -->
+  <section id="discord" class="bg-pale">
+    <div class="container">
+      <div class="section-title">
+        <span class="en">CHEER UP</span>
+        <h2>途中の励まし合いはDiscordで</h2>
+      </div>
+      <div class="discord-box">
+        <p>「今日は寒くて1mだけ…」「あと2回!」<br>そんな途中のひとことや、達成のお祝いはDiscordでどうぞ。</p>
+        <a class="btn btn-discord" href="https://discord.gg/jNHDFTJMDS" target="_blank" rel="noopener">Discordに参加する</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="font-weight:900; letter-spacing:.1em; margin-bottom:6px;">TEACHERS RUNNING CLUB</div>
+  <div><a href="index.html">ホームへ戻る</a> | &copy; 2026 TRC</div>
+</footer>
+
+<script>
+/* ハッシュタグのコピー */
+(function(){
+  const btn = document.getElementById('copy-btn');
+  const tag = document.getElementById('tag').textContent;
+  const show = (msg) => {
+    btn.textContent = msg;
+    setTimeout(() => { btn.textContent = 'コピー'; }, 1800);
+  };
+  btn.addEventListener('click', () => {
+    /* まず昔ながらの方法でコピー(多くの環境ですぐ終わる) */
+    const t = document.createElement('textarea');
+    t.value = tag; t.setAttribute('readonly', '');
+    t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    t.remove();
+    if (ok) { show('コピーしました!'); return; }
+    /* だめなら新しい方法で */
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(tag)
+        .then(() => show('コピーしました!'))
+        .catch(() => show('長押しでコピーしてください'));
+    } else {
+      show('長押しでコピーしてください');
+    }
+  });
+})();
+</script>
+
+<script>
+/* みんなの記録: スプレッドシート(A列=日付, B列=名前)を読み、1行を1回として数える */
+(async function(){
+  const SHEET_ID = '1l-DKNN-F4y_5wjTgB52I7SHLcs4xI1rtN-x_ABO160k';
+  const GOAL = 9;
+  const box = document.getElementById('record-list');
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
+  const message = (text) => {
+    const d = document.createElement('div');
+    d.className = 'record-msg'; d.textContent = text;
+    box.replaceChildren(d);
+  };
+  try {
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?headers=1&tqx=out:json&_=${Date.now()}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const txt = await res.text();
+    const json = JSON.parse(txt.substring(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+    if (json.status === 'error') throw new Error('sheet error');
+
+    const counts = new Map();
+    for (const row of json.table.rows || []) {
+      const cell = (row.c || [])[1];
+      const name = cell && cell.v != null ? String(cell.v).trim() : '';
+      if (name) counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    const people = [...counts].sort((a, b) => b[1] - a[1]);
+    set('st-people', people.length + '人');
+    set('st-total', people.reduce((s, p) => s + p[1], 0) + '回');
+    set('st-done', people.filter(p => p[1] >= GOAL).length + '人');
+    if (!people.length) { message('まだ記録がありません。最初の1回を待っています!'); return; }
+
+    box.replaceChildren(...people.map(([name, n]) => {
+      const row = document.createElement('div'); row.className = 'record';
+      const nm = document.createElement('span'); nm.className = 'r-name'; nm.textContent = name;
+      const dots = document.createElement('span'); dots.className = 'r-dots'; dots.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < GOAL; i++) {
+        const d = document.createElement('i'); if (i < n) d.className = 'on'; dots.append(d);
+      }
+      const c = document.createElement('span'); c.className = 'r-count';
+      c.textContent = n >= GOAL ? '🎉 達成!' : `${n}回/${GOAL}`;
+      row.append(nm, dots, c);
+      return row;
+    }));
+  } catch (e) {
+    message('記録を読み込めませんでした。時間をおいて、もう一度開いてください。');
+  }
+})();
+</script>
+
+</body>
+</html>
